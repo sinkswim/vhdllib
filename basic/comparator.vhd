@@ -1,7 +1,5 @@
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned.all;
-use ieee.numeric_std.all;
 
 entity comparator is
   generic(
@@ -47,8 +45,8 @@ architecture struct of comparator is
   signal internals : std_logic_vector(n-1 downto 0);
   
   begin
-    for i in 0 to n-1 generate
-      xnori : xnor2(a(i), b(i), internals(i));
-    end generate;
+    bit_compare_gen: for i in 0 to n-1 generate
+      xnori : xnor2 port map (a(i), b(i), internals(i));
+    end generate bit_compare_gen;
     andN : and_gen generic map (n) port map (internals, res);
 end struct;

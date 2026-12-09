@@ -17,56 +17,48 @@ end reg_gen;
 
 architecture reg_syn of reg_gen is
 
-  component FD is
+  component dflop is
 	Port (	D:	In	std_logic;
-		CK:	In	std_logic;
-		RESET:	In	std_logic;
+		clk:	In	std_logic;
+		rst:	In	std_logic;
 		Q:	Out	std_logic);
   end component;
   
 begin  -- reg_sync
 
    gen_dfp: for i in 0 to NBIT-1 generate
-     DFP: FD port map (A(i), clock, reset,B(i));
+     DFP: dflop port map (D => A(i), clk => clock, rst => reset, Q => B(i));
    end generate gen_dfp; 
 
 end reg_syn;
 
 architecture reg_asyn of reg_gen is
 
-  component FD is
+  component dflop is
 	Port (	D:	In	std_logic;
-		CK:	In	std_logic;
-		RESET:	In	std_logic;
+		clk:	In	std_logic;
+		rst:	In	std_logic;
 		Q:	Out	std_logic);
   end component;
   
 begin  -- reg_async
 
    gen_dfp: for i in 0 to NBIT-1 generate
-     DFP: FD port map (A(i), clock, reset,B(i));
+     DFP: dflop port map (D => A(i), clk => clock, rst => reset, Q => B(i));
    end generate gen_dfp; 
 
 end reg_asyn;
 
 configuration cfg_reg_sync of reg_gen is
   for reg_syn
-    for gen_dfp
-      for all: FD
-        use configuration  work.CFG_FD_PIPPO;
-      end for;
-    end for;
+    for all: dflop use entity work.dflop(beh2); end for;
   end for;
 end cfg_reg_sync;
 
 
 configuration cfg_reg_async of reg_gen is
   for reg_asyn
-    for gen_dfp
-      for all: FD
-        use configuration  work.CFG_FD_PLUTO;
-      end for;
-    end for;
+    for all: dflop use entity work.dflop(beh1); end for;
   end for;
 end cfg_reg_async;
 

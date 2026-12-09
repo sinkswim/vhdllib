@@ -15,10 +15,10 @@ architecture beh of shrreg is
 begin
   process(clk)
   begin
-    if(clk ='1' and clk'event)
-      if(rst = '1')
+    if(clk ='1' and clk'event) then
+      if(rst = '1') then
         R <= (others => '0');
-      elsif(sh_en = '1')
+      elsif(sh_en = '1') then
         R(n-1) <= R(0);
         for i in 0 to n-2 loop
           R(i) <= R(i+1);

@@ -1,6 +1,5 @@
 library IEEE;
 use IEEE.std_logic_1164.all;
-use IEEE.std_logic_unsigned.all;
 use IEEE.numeric_std.all;
 use WORK.all;
 
@@ -87,4 +86,4 @@ end A;
 configuration CFG_RF_BEH of register_file is
   for A
   end for;
-end configuration;
+end CFG_RF_BEH;

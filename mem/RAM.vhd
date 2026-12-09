@@ -6,7 +6,7 @@ use ieee.numeric_std.all;
 entity RAM is
   generic(
     nadd : natural := 10;
-    n : natural := 32         -- 32-bit words
+    n : natural := 32;         -- 32-bit words
     size : natural := 1024    -- 1kByte RAM
   );
   port(
@@ -25,11 +25,12 @@ architecture beh of RAM is
   begin
 
     writep : process(clk)
-    if(clk = '1' and clk'event) then
+    begin
+      if(clk = '1' and clk'event) then
         if(rst = '1') then          -- erase all contents
           content <= (others => (others => '0'));
         elsif(en = '1' and rw = '1') then
-          content(conv_integer(addr)) <= din;
+          content(to_integer(unsigned(addr))) <= din;
         end if;
     end if;
   end process;
@@ -37,7 +38,7 @@ architecture beh of RAM is
     readp : process(rw, addr, en)
     begin
       if(en = '1' and rw = '0') then
-        dout <= content(conv_integer(addr));
+        dout <= content(to_integer(unsigned(addr)));
       else
         dout <= (others => 'Z');
       end if;

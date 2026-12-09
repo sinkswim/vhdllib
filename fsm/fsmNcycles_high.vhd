@@ -1,6 +1,6 @@
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned.all;
+use ieee.numeric_std.all;
 
 entity fsmNcycles_high is
   port(
@@ -20,7 +20,7 @@ begin
   begin
     case current_state is
       when S0 =>
-        y = '0';
+        y <= '0';
         count_next <= X"01";
         if(x = '0') then
           next_state <= S0;
@@ -28,9 +28,9 @@ begin
           next_state <= S1;
         end if;
       when S1 =>
-        y = '1';
-        count_next <= count_next + 1;
-        if(cnt = X"FF")
+        y <= '1';
+        count_next <= std_logic_vector(unsigned(count) + 1);
+        if(unsigned(count) = 255) then
           next_state <= S0;
         else
           next_state <= S1;
@@ -47,7 +47,7 @@ begin
         current_state <= S0;
         count <= X"00";
       else
-        current_state <= next_state
+        current_state <= next_state;
         count <= count_next;
       end if;
     end if;
@@ -71,7 +71,7 @@ begin
     if(cnt_cmd = '1') then
       count_next <= X"00";
     elsif(cnt_cmd = '0') then
-      count_next <= count_next + X"01";
+      count_next <= std_logic_vector(unsigned(count_next) + 1);
     end if;
     if(count = X"FF") then
       count_done <= '1';
@@ -85,7 +85,7 @@ begin
     if(clk= '1' and clk'event) then
       if(rst = '1') then
         count <= X"00";
-      elsif(cnt_ld = '1')
+      elsif(cnt_ld = '1') then
         count <= count_next;
       end if;
     end if;
@@ -125,7 +125,7 @@ begin
       if(rst = '1') then
         current_state <= S0;
       else
-        current_state <= next_state
+        current_state <= next_state;
       end if;
     end if;
   end process;

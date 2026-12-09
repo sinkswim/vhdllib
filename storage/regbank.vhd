@@ -7,23 +7,30 @@ entity regbank is
     bits : natural := 8
     );
   port(
-    I : in std_logic_vector(nregs*bits downto 0);
+    D : in std_logic_vector(nregs*bits-1 downto 0);
     clk, rst : in std_logic;
-    Q : in std_logic_vector(nregs*bits downto 0)
+    Q : out std_logic_vector(nregs*bits-1 downto 0)
   );
 end regbank;
 
 architecture gen of regbank is
-  component register is
+  component reg is
     generic(n : natural := 8);
     port(
-      I : in std_logic_vector(n-1 downto 0);
+      D : in std_logic_vector(n-1 downto 0);
+      ld : in std_logic;
       clk, rst : in std_logic;
       Q : out std_logic_vector(n-1 downto 0)
     );
   end component;
 begin
-  for i in 0 to nregs-1 generate
-    reg: register generic map (bits) port map (I(((i*2*bits)-1) downto i*bits), clk, rst, Q(((i*2*bits)-1)downto i*bits);
-  end generate;
+  reg_gen: for i in 0 to nregs-1 generate
+    reg_i: reg generic map (bits) port map (
+      D((i*bits+bits-1) downto i*bits),
+      '1',
+      clk,
+      rst,
+      Q((i*bits+bits-1) downto i*bits)
+    );
+  end generate reg_gen;
 end gen;

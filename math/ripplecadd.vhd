@@ -1,7 +1,7 @@
 -- classic ripple carry adder (first stage is a half adder)
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned;
+use ieee.std_logic_unsigned.all;
 use ieee.numeric_std.all;
 
 entity ripplecadd is
@@ -33,10 +33,10 @@ architecture struct of ripplecadd is
   signal carries : std_logic_vector(n-2 downto 0);
   begin
     ha : halfadd port map (A(0), B(0), S(0), carries(0));
-    for i in 1 to n-2 generate
+    stage_gen: for i in 1 to n-2 generate
       fa: fulladd port map (A(i), B(i), carries(i-1), S(i), carries(i));
-    end generate;
-    last : fulladd port map (A(n-1), B(n-1), carries(n-2), S(n-1), cout;
+    end generate stage_gen;
+    last : fulladd port map (A(n-1), B(n-1), carries(n-2), S(n-1), cout);
 end struct;
 
 architecture beh of ripplecadd is
@@ -50,7 +50,7 @@ begin
       vB := '0'&B;
       vS := vA + vB;
       cout <= vS(n);
-      R <= vS(n-1 downto 0);
+      S <= vS(n-1 downto 0);
     end process;
 
 end beh;

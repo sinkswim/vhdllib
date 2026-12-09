@@ -6,7 +6,7 @@ use ieee.numeric_std.all;
 entity ROM is
   generic(
     nadd : natural := 10;
-    n : natural := 32         -- 32-bit words
+    n : natural := 32;         -- 32-bit words
     size : natural := 1024    -- 1kByte ROM
   );
   port(
@@ -23,8 +23,9 @@ architecture beh of ROM is
   begin
 
     readp : process(addr, r, en)
-    if(en = '1' and r = '1') then
-      dout <= content(conv_integer(addr));
+    begin
+      if(en = '1' and r = '1') then
+      dout <= content(to_integer(unsigned(addr)));
     else
       dout <= (others => 'Z');
     end if;

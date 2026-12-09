@@ -4,9 +4,9 @@ use ieee.std_logic_1164.all;
 use ieee.numeric_std.all;
 
 entity RCA is 
-	generic (NBIT  :	integer := 8);
-		 --DRCAS : 	Time := 0 ns;  -- sum delay
-	         --DRCAC : 	Time := 0 ns); -- carry out delay
+	generic (NBIT  :	integer := 8;
+		 DRCAS : 	Time := 0 ns;  -- sum delay
+	         DRCAC : 	Time := 0 ns); -- carry out delay
 	Port (	A:	In	std_logic_vector(NBIT-1 downto 0);
 		B:	In	std_logic_vector(NBIT-1 downto 0);
 		Ci:	In	std_logic;

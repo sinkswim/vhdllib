@@ -1,7 +1,5 @@
 library ieee;
 use ieee.std_logic_1164.all;
-use ieee.std_logic_unsigned.all;
-use ieee.numeric_std.all;
 
 entity magn_comp is
   generic(
@@ -58,9 +56,12 @@ architecture struct of magn_comp is
   begin
 
     first_stage : magn_comp_stage port map(a(0), b(0), first_eq, first_lt, first_gt, int_eq(0), int_lt(0), int_gt(0));
-    for i in 1 to n-2 generate
+    stage_gen: for i in 1 to n-2 generate
       stagei : magn_comp_stage port map(a(i), b(i), int_eq(i-1), int_lt(i-1), int_gt(i-1), int_eq(i), int_lt(i), int_gt(i));
-    end generate;
-    last_stage : magn_comp_stage port map(a(n-1), b(n-1), int_eq(n-2), int_lt(n-2), int_gt(n-2), gt, lt, gt);
+    end generate stage_gen;
+    last_stage : magn_comp_stage port map(a(n-1), b(n-1), int_eq(n-2), int_lt(n-2), int_gt(n-2), int_eq(n-2), int_lt(n-2), int_gt(n-2));
+    eq <= int_eq(n-2);
+    lt <= int_lt(n-2);
+    gt <= int_gt(n-2);
 
 end struct;

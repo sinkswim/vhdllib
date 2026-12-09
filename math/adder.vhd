@@ -10,7 +10,8 @@ entity adder is
     a : in unsigned(n-1 downto 0);
     b : in unsigned(n-1 downto 0);
     res : out unsigned(n-1 downto 0);
-    cin, cout : out std_logic
+    cin : in std_logic;
+    cout : out std_logic
   );
 end adder;
 

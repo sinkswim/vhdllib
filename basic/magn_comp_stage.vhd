@@ -11,7 +11,7 @@ end magn_comp_stage;
 
 architecture circ of magn_comp_stage is
   begin
-    out_eq <= in_eq * (a xnor b);
-    out_lt <= in_lt + (in_eq * not(a) * b);
-    out_gt <= in_gt + (in_eq * a * not(b));
+    out_eq <= in_eq and (a xnor b);
+    out_lt <= in_lt or (in_eq and (not a) and b);
+    out_gt <= in_gt or (in_eq and a and (not b));
 end circ;

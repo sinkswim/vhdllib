@@ -10,5 +10,5 @@ end xor2;
 
 architecture beh of xor2 is
   begin
-    y <= x(1) xor (0);
+    y <= x(1) xor x(0);
 end beh;
